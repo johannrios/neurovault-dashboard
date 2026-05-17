@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NeuroVault – Dashboard administrativo de analítica avanzada" />
+  <title>NeuroVault · Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!--
+    TIPOGRAFÍA REFACTORIZADA (v2.5):
+    · Chakra Petch  → display/headlines: geométrica neo-grotesca, ancho controlado,
+                      look tecno-industrial sin distorsión horizontal.
+    · Space Mono    → monoespaciada: IDs, importes, métricas tabulares.
+    · DM Sans       → body: alta legibilidad en densidades de datos medias-altas.
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════
+       SIDEBAR NAVIGATION
+  ════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menú principal">
+
+    <div class="sidebar__brand" aria-label="NeuroVault logo">
+      <span class="brand-icon" aria-hidden="true">◈</span>
+      <span class="brand-name">NeuroVault</span>
+    </div>
+
+    <button class="sidebar__toggle" id="sidebarToggle" aria-label="Colapsar menú lateral" aria-expanded="true" aria-controls="sidebar">
+      <span aria-hidden="true">‹</span>
+    </button>
+
+    <nav aria-label="Secciones del dashboard">
+      <ul class="sidebar__nav" role="list">
+        <li class="nav-item nav-item--active" role="listitem">
+          <a href="#" class="nav-link" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⬡</span>
+            <span class="nav-label">Overview</span>
+            <span class="nav-badge" aria-label="3 alertas">3</span>
+          </a>
+        </li>
+        <li class="nav-item" role="listitem">
+          <a href="#" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span class="nav-label">Analítica</span>
+          </a>
+        </li>
+        <li class="nav-item" role="listitem">
+          <a href="#" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">⬟</span>
+            <span class="nav-label">Usuarios</span>
+          </a>
+        </li>
+        <li class="nav-item" role="listitem">
+          <a href="#" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">◇</span>
+            <span class="nav-label">Ventas</span>
+          </a>
+        </li>
+        <li class="nav-item" role="listitem">
+          <a href="#" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">△</span>
+            <span class="nav-label">Inventario</span>
+          </a>
+        </li>
+        <li class="nav-item" role="listitem">
+          <a href="#" class="nav-link">
+            <span class="nav-icon" aria-hidden="true">◻</span>
+            <span class="nav-label">Reportes</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar__divider" aria-hidden="true"></div>
+
+    <ul class="sidebar__nav sidebar__nav--bottom" role="list">
+      <li class="nav-item" role="listitem">
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span class="nav-label">Configuración</span>
+        </a>
+      </li>
+      <li class="nav-item" role="listitem">
+        <a href="#" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">○</span>
+          <span class="nav-label">Perfil</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar__user" aria-label="Usuario actual">
+      <div class="user-avatar" aria-hidden="true">AM</div>
+      <div class="user-info">
+        <span class="user-name">Andrea M.</span>
+        <span class="user-role">Admin</span>
+      </div>
+      <span class="user-status" title="En línea" aria-label="Estado: en línea"></span>
+    </div>
+
+  </aside>
+
+  <!-- ════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════ -->
+  <header class="header" role="banner">
+
+    <button class="header__menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+      <span aria-hidden="true">☰</span>
+    </button>
+
+    <div class="header__breadcrumb" aria-label="Ruta de navegación">
+      <span class="breadcrumb-root">NeuroVault</span>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">Overview</span>
+    </div>
+
+    <div class="header__search" role="search">
+      <label for="globalSearch" class="sr-only">Buscar en el dashboard</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        id="globalSearch"
+        class="search-input"
+        placeholder="Buscar métricas, usuarios…"
+        aria-label="Búsqueda global"
+      />
+    </div>
+
+    <div class="header__actions" role="toolbar" aria-label="Acciones rápidas">
+      <button class="action-btn" aria-label="Ver notificaciones (5 nuevas)">
+        <span aria-hidden="true">◉</span>
+        <span class="action-badge" aria-hidden="true">5</span>
+      </button>
+      <button class="action-btn" aria-label="Ver mensajes">
+        <span aria-hidden="true">◈</span>
+      </button>
+      <div class="header-date" aria-label="Fecha actual">
+        <span id="liveDate"></span>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════ -->
+  <main class="main" role="main" id="mainContent">
+
+    <!-- Page title -->
+    <div class="page-header">
+      <div class="page-title-group">
+        <h1 class="page-title">Analytics Overview</h1>
+        <p class="page-subtitle">Resumen en tiempo real · Último refresco: <time id="lastUpdate">09:41 AM</time></p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn--outline" aria-label="Exportar reporte">Exportar</button>
+        <button class="btn btn--primary" aria-label="Ver reporte completo">Ver reporte</button>
+      </div>
+    </div>
+
+    <!-- ── KPI CARDS ── -->
+    <section class="cards-grid" aria-label="Métricas principales">
+
+      <article class="card card--revenue" tabindex="0" aria-label="Ingresos totales: $842,300">
+        <div class="card__header">
+          <span class="card__label">Ingresos Totales</span>
+          <span class="card__icon" aria-hidden="true">◈</span>
+        </div>
+        <div class="card__value">$842,300</div>
+        <div class="card__meta">
+          <span class="card__delta card__delta--up" aria-label="Aumento del 18.2%">↑ 18.2%</span>
+          <span class="card__period">vs. mes anterior</span>
+        </div>
+        <div class="card__sparkline" aria-hidden="true">
+          <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+            <polyline points="0,28 15,22 30,25 45,12 60,18 75,8 90,5 100,2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card card--users" tabindex="0" aria-label="Usuarios activos: 12,849">
+        <div class="card__header">
+          <span class="card__label">Usuarios Activos</span>
+          <span class="card__icon" aria-hidden="true">⬡</span>
+        </div>
+        <div class="card__value">12,849</div>
+        <div class="card__meta">
+          <span class="card__delta card__delta--up" aria-label="Aumento del 6.4%">↑ 6.4%</span>
+          <span class="card__period">vs. mes anterior</span>
+        </div>
+        <div class="card__sparkline" aria-hidden="true">
+          <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+            <polyline points="0,20 15,18 30,22 45,15 60,10 75,13 90,7 100,4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card card--orders" tabindex="0" aria-label="Órdenes procesadas: 3,291">
+        <div class="card__header">
+          <span class="card__label">Órdenes</span>
+          <span class="card__icon" aria-hidden="true">◇</span>
+        </div>
+        <div class="card__value">3,291</div>
+        <div class="card__meta">
+          <span class="card__delta card__delta--down" aria-label="Disminución del 2.1%">↓ 2.1%</span>
+          <span class="card__period">vs. mes anterior</span>
+        </div>
+        <div class="card__sparkline" aria-hidden="true">
+          <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+            <polyline points="0,5 15,10 30,8 45,14 60,18 75,15 90,22 100,20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="card card--conversion" tabindex="0" aria-label="Tasa de conversión: 4.73%">
+        <div class="card__header">
+          <span class="card__label">Conversión</span>
+          <span class="card__icon" aria-hidden="true">△</span>
+        </div>
+        <div class="card__value">4.73%</div>
+        <div class="card__meta">
+          <span class="card__delta card__delta--up" aria-label="Aumento del 0.9%">↑ 0.9%</span>
+          <span class="card__period">vs. mes anterior</span>
+        </div>
+        <div class="card__sparkline" aria-hidden="true">
+          <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+            <polyline points="0,25 15,20 30,22 45,16 60,14 75,10 90,8 100,5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ── CHART + BREAKDOWN ── -->
+    <section class="analytics-row" aria-label="Análisis de rendimiento">
+
+      <!-- Bar Chart -->
+      <div class="chart-panel" role="img" aria-label="Gráfico de ingresos mensuales 2024–2025">
+        <div class="panel__header">
+          <h2 class="panel__title">Ingresos Mensuales</h2>
+          <div class="chart-tabs" role="tablist" aria-label="Período del gráfico">
+            <button class="chart-tab chart-tab--active" role="tab" aria-selected="true">6M</button>
+            <button class="chart-tab" role="tab" aria-selected="false">1A</button>
+            <button class="chart-tab" role="tab" aria-selected="false">2A</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-y-labels" aria-hidden="true">
+            <span>$900k</span><span>$700k</span><span>$500k</span><span>$300k</span><span>$100k</span>
+          </div>
+          <div class="bar-chart" aria-hidden="true">
+            <div class="bar-group">
+              <div class="bar bar--prev" style="--h:55%" title="Nov 2024: $462k"></div>
+              <div class="bar bar--curr" style="--h:62%" title="Nov 2024 actual: $521k"></div>
+              <span class="bar-label">Nov</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar bar--prev" style="--h:70%" title="Dic 2024: $588k"></div>
+              <div class="bar bar--curr" style="--h:85%" title="Dic 2024 actual: $714k"></div>
+              <span class="bar-label">Dic</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar bar--prev" style="--h:48%" title="Ene 2025: $403k"></div>
+              <div class="bar bar--curr" style="--h:58%" title="Ene 2025 actual: $487k"></div>
+              <span class="bar-label">Ene</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar bar--prev" style="--h:62%" title="Feb 2025: $521k"></div>
+              <div class="bar bar--curr" style="--h:74%" title="Feb 2025 actual: $621k"></div>
+              <span class="bar-label">Feb</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar bar--prev" style="--h:75%" title="Mar 2025: $630k"></div>
+              <div class="bar bar--curr" style="--h:92%" title="Mar 2025 actual: $773k"></div>
+              <span class="bar-label">Mar</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar bar--prev" style="--h:60%" title="Abr 2025: $504k"></div>
+              <div class="bar bar--curr" style="--h:100%" title="Abr 2025 actual: $842k"></div>
+              <span class="bar-label">Abr</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-legend" aria-label="Referencias del gráfico">
+          <span class="legend-item legend-item--prev">Año anterior</span>
+          <span class="legend-item legend-item--curr">Año actual</span>
+        </div>
+      </div>
+
+      <!-- Donut / breakdown -->
+      <div class="breakdown-panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Canales de venta</h2>
+        </div>
+        <div class="donut-wrap" role="img" aria-label="Distribución por canal: Web 47%, App 31%, B2B 14%, API 8%">
+          <!--
+            FIX 2: preserveAspectRatio="xMidYMid meet" → relación 1:1 estricta.
+            FIX 4: data-label / data-pct / data-val desacoplan los metadatos
+                   del tooltip del índice de array en JS.
+          -->
+          <svg class="donut-svg"
+               viewBox="0 0 120 120"
+               preserveAspectRatio="xMidYMid meet"
+               aria-hidden="true">
+            <circle class="donut-ring" cx="60" cy="60" r="45" />
+            <circle class="donut-seg donut-seg--1"
+              cx="60" cy="60" r="45"
+              stroke-dasharray="133 283"
+              stroke-dashoffset="0"
+              data-label="Web" data-pct="47%" data-val="$395,881"/>
+            <circle class="donut-seg donut-seg--2"
+              cx="60" cy="60" r="45"
+              stroke-dasharray="88 283"
+              stroke-dashoffset="-133"
+              data-label="App Móvil" data-pct="31%" data-val="$261,113"/>
+            <circle class="donut-seg donut-seg--3"
+              cx="60" cy="60" r="45"
+              stroke-dasharray="40 283"
+              stroke-dashoffset="-221"
+              data-label="B2B" data-pct="14%" data-val="$117,922"/>
+            <circle class="donut-seg donut-seg--4"
+              cx="60" cy="60" r="45"
+              stroke-dasharray="23 283"
+              stroke-dashoffset="-261"
+              data-label="API" data-pct="8%" data-val="$67,384"/>
+            <text class="donut-center-label" x="60" y="57" text-anchor="middle">$842k</text>
+            <text class="donut-center-sub"   x="60" y="68" text-anchor="middle">total</text>
+          </svg>
+        </div>
+        <ul class="breakdown-list" role="list">
+          <li class="breakdown-item" role="listitem">
+            <span class="breakdown-dot breakdown-dot--1" aria-hidden="true"></span>
+            <span class="breakdown-name">Web</span>
+            <span class="breakdown-pct">47%</span>
+            <span class="breakdown-val">$395,881</span>
+          </li>
+          <li class="breakdown-item" role="listitem">
+            <span class="breakdown-dot breakdown-dot--2" aria-hidden="true"></span>
+            <span class="breakdown-name">App Móvil</span>
+            <span class="breakdown-pct">31%</span>
+            <span class="breakdown-val">$261,113</span>
+          </li>
+          <li class="breakdown-item" role="listitem">
+            <span class="breakdown-dot breakdown-dot--3" aria-hidden="true"></span>
+            <span class="breakdown-name">B2B</span>
+            <span class="breakdown-pct">14%</span>
+            <span class="breakdown-val">$117,922</span>
+          </li>
+          <li class="breakdown-item" role="listitem">
+            <span class="breakdown-dot breakdown-dot--4" aria-hidden="true"></span>
+            <span class="breakdown-name">API</span>
+            <span class="breakdown-pct">8%</span>
+            <span class="breakdown-val">$67,384</span>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ── DATA TABLE ── -->
+    <section class="table-panel" aria-label="Transacciones recientes">
+      <div class="panel__header">
+        <h2 class="panel__title">Transacciones recientes</h2>
+        <div class="table-filters" role="toolbar" aria-label="Filtros de tabla">
+          <button class="filter-chip filter-chip--active" aria-pressed="true">Todas</button>
+          <button class="filter-chip" aria-pressed="false">Completadas</button>
+          <button class="filter-chip" aria-pressed="false">Pendientes</button>
+          <button class="filter-chip" aria-pressed="false">Fallidas</button>
+        </div>
+      </div>
+      <div class="table-wrapper" role="region" aria-label="Tabla de transacciones, desplazable horizontalmente" tabindex="0">
+        <table class="data-table" aria-label="Listado de transacciones">
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button class="th-sort">ID <span aria-hidden="true">⇅</span></button></th>
+              <th scope="col" aria-sort="none"><button class="th-sort">Cliente <span aria-hidden="true">⇅</span></button></th>
+              <th scope="col" aria-sort="none"><button class="th-sort">Producto <span aria-hidden="true">⇅</span></button></th>
+              <th scope="col" aria-sort="descending"><button class="th-sort">Monto <span aria-hidden="true">↓</span></button></th>
+              <th scope="col">Canal</th>
+              <th scope="col" aria-sort="none"><button class="th-sort">Fecha <span aria-hidden="true">⇅</span></button></th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-mono">#NV-0841</td>
+              <td><div class="td-user"><span class="td-avatar" aria-hidden="true">LC</span>Laura Castillo</div></td>
+              <td>Plan Enterprise</td>
+              <td class="td-amount">$12,400</td>
+              <td><span class="td-channel">Web</span></td>
+              <td class="td-date">16 May 2025</td>
+              <td><span class="status status--success" role="status">Completada</span></td>
+            </tr>
+            <tr>
+              <td class="td-mono">#NV-0840</td>
+              <td><div class="td-user"><span class="td-avatar" aria-hidden="true">MR</span>Miguel Ríos</div></td>
+              <td>Módulo Analítica Pro</td>
+              <td class="td-amount">$4,750</td>
+              <td><span class="td-channel td-channel--app">App</span></td>
+              <td class="td-date">15 May 2025</td>
+              <td><span class="status status--pending" role="status">Pendiente</span></td>
+            </tr>
+            <tr>
+              <td class="td-mono">#NV-0839</td>
+              <td><div class="td-user"><span class="td-avatar" aria-hidden="true">SP</span>Sara Patiño</div></td>
+              <td>Licencia Starter</td>
+              <td class="td-amount">$890</td>
+              <td><span class="td-channel td-channel--api">API</span></td>
+              <td class="td-date">15 May 2025</td>
+              <td><span class="status status--success" role="status">Completada</span></td>
+            </tr>
+            <tr>
+              <td class="td-mono">#NV-0838</td>
+              <td><div class="td-user"><span class="td-avatar" aria-hidden="true">JV</span>Jorge Varela</div></td>
+              <td>Plan Team (20 seats)</td>
+              <td class="td-amount">$8,200</td>
+              <td><span class="td-channel td-channel--b2b">B2B</span></td>
+              <td class="td-date">14 May 2025</td>
+              <td><span class="status status--failed" role="status">Fallida</span></td>
+            </tr>
+            <tr>
+              <td class="td-mono">#NV-0837</td>
+              <td><div class="td-user"><span class="td-avatar" aria-hidden="true">AM</span>Andrea Mora</div></td>
+              <td>Add-on Reportes</td>
+              <td class="td-amount">$1,340</td>
+              <td><span class="td-channel">Web</span></td>
+              <td class="td-date">14 May 2025</td>
+              <td><span class="status status--success" role="status">Completada</span></td>
+            </tr>
+            <tr>
+              <td class="td-mono">#NV-0836</td>
+              <td><div class="td-user"><span class="td-avatar" aria-hidden="true">PG</span>Paula Gómez</div></td>
+              <td>Plan Enterprise</td>
+              <td class="td-amount">$12,400</td>
+              <td><span class="td-channel td-channel--app">App</span></td>
+              <td class="td-date">13 May 2025</td>
+              <td><span class="status status--success" role="status">Completada</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span class="table-count">Mostrando 6 de 3,291 transacciones</span>
+        <nav class="pagination" aria-label="Paginación de tabla">
+          <button class="page-btn" aria-label="Página anterior" disabled>‹</button>
+          <button class="page-btn page-btn--active" aria-current="page" aria-label="Página 1">1</button>
+          <button class="page-btn" aria-label="Página 2">2</button>
+          <button class="page-btn" aria-label="Página 3">3</button>
+          <span class="page-ellipsis" aria-hidden="true">…</span>
+          <button class="page-btn" aria-label="Página 549">549</button>
+          <button class="page-btn" aria-label="Página siguiente">›</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ── ACTIVITY FEED + TOP PRODUCTS ── -->
+    <section class="bottom-row" aria-label="Actividad y productos destacados">
+
+      <!-- Activity Feed -->
+      <div class="activity-panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Actividad reciente</h2>
+          <button class="panel__link" aria-label="Ver toda la actividad">Ver todo</button>
+        </div>
+        <ol class="activity-list" role="list" aria-label="Registro de actividad del sistema">
+          <li class="activity-item" role="listitem">
+            <span class="activity-dot activity-dot--success" aria-hidden="true"></span>
+            <div class="activity-body">
+              <p class="activity-text"><strong>Laura Castillo</strong> completó compra Enterprise</p>
+              <time class="activity-time" datetime="2025-05-16T09:30">hace 11 min</time>
+            </div>
+          </li>
+          <li class="activity-item" role="listitem">
+            <span class="activity-dot activity-dot--info" aria-hidden="true"></span>
+            <div class="activity-body">
+              <p class="activity-text"><strong>Sistema</strong> generó reporte mensual de Abr</p>
+              <time class="activity-time" datetime="2025-05-16T09:00">hace 41 min</time>
+            </div>
+          </li>
+          <li class="activity-item" role="listitem">
+            <span class="activity-dot activity-dot--warning" aria-hidden="true"></span>
+            <div class="activity-body">
+              <p class="activity-text"><strong>API Gateway</strong> alcanzó 90% del límite de rate</p>
+              <time class="activity-time" datetime="2025-05-16T08:45">hace 56 min</time>
+            </div>
+          </li>
+          <li class="activity-item" role="listitem">
+            <span class="activity-dot activity-dot--error" aria-hidden="true"></span>
+            <div class="activity-body">
+              <p class="activity-text"><strong>Transacción #NV-0838</strong> fue rechazada por el banco</p>
+              <time class="activity-time" datetime="2025-05-15T22:10">ayer, 22:10</time>
+            </div>
+          </li>
+          <li class="activity-item" role="listitem">
+            <span class="activity-dot activity-dot--success" aria-hidden="true"></span>
+            <div class="activity-body">
+              <p class="activity-text"><strong>12 nuevos usuarios</strong> se registraron hoy</p>
+              <time class="activity-time" datetime="2025-05-16T07:00">hace 2h 41min</time>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Top Products -->
+      <div class="products-panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Top productos</h2>
+        </div>
+        <ul class="products-list" role="list" aria-label="Productos más vendidos">
+          <li class="product-item" role="listitem">
+            <div class="product-info">
+              <span class="product-rank" aria-label="Puesto 1">01</span>
+              <div>
+                <p class="product-name">Plan Enterprise</p>
+                <p class="product-sales">214 ventas</p>
+              </div>
+            </div>
+            <div class="product-bar-wrap" aria-hidden="true">
+              <div class="product-bar" style="--w:100%"></div>
+            </div>
+            <span class="product-revenue">$2.65M</span>
+          </li>
+          <li class="product-item" role="listitem">
+            <div class="product-info">
+              <span class="product-rank" aria-label="Puesto 2">02</span>
+              <div>
+                <p class="product-name">Plan Team</p>
+                <p class="product-sales">587 ventas</p>
+              </div>
+            </div>
+            <div class="product-bar-wrap" aria-hidden="true">
+              <div class="product-bar" style="--w:78%"></div>
+            </div>
+            <span class="product-revenue">$4.81M</span>
+          </li>
+          <li class="product-item" role="listitem">
+            <div class="product-info">
+              <span class="product-rank" aria-label="Puesto 3">03</span>
+              <div>
+                <p class="product-name">Módulo Analítica Pro</p>
+                <p class="product-sales">1,240 ventas</p>
+              </div>
+            </div>
+            <div class="product-bar-wrap" aria-hidden="true">
+              <div class="product-bar" style="--w:62%"></div>
+            </div>
+            <span class="product-revenue">$5.88M</span>
+          </li>
+          <li class="product-item" role="listitem">
+            <div class="product-info">
+              <span class="product-rank" aria-label="Puesto 4">04</span>
+              <div>
+                <p class="product-name">Licencia Starter</p>
+                <p class="product-sales">3,291 ventas</p>
+              </div>
+            </div>
+            <div class="product-bar-wrap" aria-hidden="true">
+              <div class="product-bar" style="--w:44%"></div>
+            </div>
+            <span class="product-revenue">$2.93M</span>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <span class="footer__brand">NeuroVault Analytics</span>
+    <span class="footer__version">v2.4.1 · Actividad 3 – CSS3 / Flexbox / Grid</span>
+    <span class="footer__copy">© 2026 Diseño Web I</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
